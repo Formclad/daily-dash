@@ -53,6 +53,7 @@
       `<a href="#/settings" class="sync-dot ${Sync.status}" title="${Sync.status}" aria-label="Sync status: ${Sync.status}"></a>`;
     sub.innerHTML = G && G.tabs.length > 1 ? G.tabs.map(([r, l]) => `<a href="#/${r}" class="${r === name ? 'on' : ''}">${l}</a>`).join('') : '';
     sub.hidden = !sub.innerHTML;
+    decorate();
     if (fresh === true) window.scrollTo(0, 0);
     updateBanner();
   }
@@ -67,6 +68,20 @@
     banner.innerHTML = banner.hidden ? '' : `<span>A gentle nudge: time for a backup.</span><a href="#/settings">Open settings</a><button aria-label="Dismiss" id="snooze">×</button>`;
   }
   banner.addEventListener('click', e => { if (e.target.id === 'snooze') { Store.setMeta('snooze', Date.now() + 864e5); updateBanner(); } });
+
+  /**
+   * Bold look: swap the small text glyphs used as icons for full-colour emoji.
+   * A MutationObserver re-applies it whenever a page redraws.
+   */
+  const EMO = { '✎': '✏️', '◷': '⏰', '☆': '⭐', '▤': '📅', '❀': '🌸', '✿': '🌼', '!': '📣', '☀': '☀️', '☾': '🌙', '★': '⭐', '♡': '💚', '◎': '🎯', '❖': '🏡', '❋': '🥗', '☺': '👨‍👩‍👧', '✧': '✨', '$': '💰', '?': '🤔', '☁': '☁️', '✉': '💌', '⇄': '🔄', '⤓': '💾', '⚙': '⚙️', '◐': '🎨', '▦': '🧩', '☰': '📝', '❍': '💭', '◔': '⏳', '＋': '➕', '⌂': '🏠' };
+  let deco = false;
+  function decorate() {
+    if (deco || !document.documentElement.classList.contains('bold')) return;
+    deco = true;
+    document.querySelectorAll('.stamp, .ni').forEach(el => { const t = el.textContent.trim(); if (EMO[t]) el.textContent = EMO[t]; });
+    deco = false;
+  }
+  new MutationObserver(decorate).observe(document.body, { childList: true, subtree: true });
 
   BriefPage.bind(app);
   WeekPage.bind(app);

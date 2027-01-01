@@ -13,6 +13,12 @@
   const aud = v => (v === null || v === undefined) ? null : new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(v);
   const val = (v, extra = '') => { const t = aud(v); return t === null ? '<b class="na">not available</b>' : `<b ${extra}>${t}</b>`; };
 
+  /** A progress ring: big number in the middle, label underneath. pct is 0 to 1, or null when unknown. */
+  const ring = (pct, big, label, color) => {
+    const r = 42, c = 2 * Math.PI * r, off = c * (1 - Math.max(0, Math.min(1, pct || 0)));
+    return `<div class="ring"><svg viewBox="0 0 100 100" role="img" aria-label="${label}: ${big}"><circle cx="50" cy="50" r="${r}" class="rg-bg"/><circle cx="50" cy="50" r="${r}" class="rg-fg" style="stroke:${color};stroke-dasharray:${c.toFixed(1)};stroke-dashoffset:${off.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="59" text-anchor="middle" class="rg-n">${big}</text></svg><span>${label}</span></div>`;
+  };
+
   /** Where each kind of information came from, and how fresh it is. Old data is flagged, never hidden. */
   function freshness() {
     const last = Briefings.all()[0];
@@ -67,8 +73,14 @@
 
     // 1 NEXT UP
     const hero = nx
-      ? `<section class="card hero o1"><div class="h-k">Next up · ${U.esc(Brief.until(nx.time))}</div><div class="h-t">${U.esc(nx.text)}</div><div class="h-s">${U.esc(nx.time)}${nx.source ? ' · ' + U.esc(nx.source) : ''}</div></section>`
+      ? `<section class="card hero o1"><div class="h-k">Next up</div><div class="h-big">${U.esc(Brief.until(nx.time))}</div><div class="h-t">${U.esc(nx.text)}</div><div class="h-s">${U.esc(nx.time)}${nx.source ? ' · ' + U.esc(nx.source) : ''}</div></section>`
       : `<section class="card hero calm o1"><div class="h-k">${hour < 12 ? 'Clear morning ahead' : 'Nothing else timed today'}</div><div class="h-s">Use the gaps for your focus below.</div></section>`;
+
+    // RINGS: today at a glance as three big graphics
+    const fTot = day.pri.filter(p => p.t.trim()).length, fDone = day.pri.filter(p => p.t.trim() && p.d).length;
+    const runTarget = (Habits.list().find(h => h.id === 'runs') || {}).perWeek || 2;
+    const runCount = Strava.connected ? Strava.inWeek(U.weekStart(date)).filter(Strava.isRun).length : null;
+    const rings = `<section class="card rings o1">${ring(fTot ? fDone / fTot : 0, fTot ? `${fDone}/${fTot}` : '–', 'Focus', 'var(--coral)')}${ring(hab.length ? habDone / hab.length : 0, `${habDone}/${hab.length}`, 'Habits', 'var(--mint)')}${ring(runCount === null ? 0 : runCount / runTarget, runCount === null ? '–' : `${runCount}/${runTarget}`, 'Runs', 'var(--sky)')}</section>`;
 
     // 2 TODAY'S FOCUS
     const open = day.pri.filter(p => p.t.trim() && !p.d), slots = Brief.slots(date, open.length);
@@ -118,9 +130,10 @@
       `<p class="coach-n">${U.esc(cm.noticed)}</p><p class="coach-t"><span>Try this</span>${U.esc(cm.tryThis)}</p>` +
       (Goals.who() ? `<p class="hint">Today, be someone who is <b>${U.esc(Goals.who())}</b>.</p>` : '') + `</section>`;
 
-    return `<header class="dayhead"><div class="dh-mid"><h1>${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}</h1><div class="dh-sub">${U.esc(U.fmtLong(date))}</div></div></header>` +
+    const dd = U.parse(date);
+    return `<header class="dayhead"><div class="dh-mid"><div class="bigdate"><b>${dd.getDate()}</b><span>${dd.toLocaleDateString('en-AU', { weekday: 'short' })}<br>${dd.toLocaleDateString('en-AU', { month: 'short' })}</span></div><br><h1>${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}</h1><div class="dh-sub home-date">${U.esc(U.fmtLong(date))}</div></div></header>` +
       `<p class="headline">${U.esc(Brief.headline(date))}</p>` +
-      `<div class="cols homecols"><div class="col">${hero}${focus}${glance}${moneyCard()}${coach}</div><div class="col">${tl}${heads}</div></div>` + freshness();
+      `<div class="cols homecols"><div class="col">${hero}${rings}${focus}${glance}${moneyCard()}${coach}</div><div class="col">${tl}${heads}</div></div>` + freshness();
   }
 
   const mine = () => window.App && App.route === 'home';
