@@ -78,6 +78,13 @@ Instead of sections 4 and 5, a **scheduled Claude task** can read your Google Ca
 
 Each run replaces the previous feed, so the dashboard always shows the latest picture. Sections 4 and 5 still work and can be used alongside this.
 
+## 8. Wildcards, maybes and live money (ideas from a "life dashboard" guide)
+
+- **Wildcards (Goals page):** big bold ideas turned into a plan by six questions asked one at a time (what will I count, what can I control, what weekly action, what is the next step). The weekly action becomes a repeating job on Home; the next step becomes a Matrix task. The page also keeps "who I'm becoming" and a ready-made prompt to work on wildcards with Claude.
+- **Still a maybe? (Matrix page):** tasks without a date get a decision: give it a date, park it for someday, or drop it.
+- **Honest data:** Home ends with a line showing when the calendar, Strava, briefings and Xero were last updated, and flags anything older than 12 hours. Missing figures say "not available", never 0.
+- **Money card (optional):** the sync task can also post a `money` feed read from Xero (cash, receivables, payables, profit this month). Redeploy the `briefing` function once to accept it. Example body: `{"feed":"money","asOf":"2027-01-02","org":"...","cash":48250,"receivables":{"total":112400,"overdue":31200,"overdueCount":3},"payables":{"dueSoon":22800,"dueSoonCount":6},"profitMtd":null,"notes":[]}`. Use `null` for anything unknown.
+
 ## How syncing works
 Each day (and each setting) is one record. Edits save on the device instantly, so the app opens fast and works offline, then upload automatically when online. If two devices edit the same day, the most recent edit wins. Use **Settings > Export backup** regularly (the app nudges you weekly).
 

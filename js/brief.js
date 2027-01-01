@@ -13,7 +13,8 @@
     { re: /(pupil free|oshc|vacation care|closure|closed|last day of school|graduation|concert|transition|meet the teacher)/i, tag: 'School and childcare', nudge: 'Check childcare and what to bring' },
     { re: /(\bdr\b|doctor|mri|scan|clinic|dentist|dietitian|physio|\bgp\b|specialist|appointment|counselling|teeth)/i, tag: 'Appointment', nudge: 'Jot questions to ask beforehand' },
     { re: /(staying|trip|holiday park|flight|accommodation|booking|reservation)/i, tag: 'Trip or booking', nudge: 'Confirm details and what to pack' },
-    { re: /(car off|repair|service|rego|registration|grooming)/i, tag: 'Errand', nudge: 'Allow travel time' }
+    { re: /(car off|repair|service|rego|registration|grooming)/i, tag: 'Errand', nudge: 'Allow travel time' },
+    { re: /(birthday|party|wedding|baby shower|catch.?up|reunion|dinner with|lunch with)/i, tag: 'People and plans', nudge: 'Gift, RSVP or babysitter sorted?' }
   ];
 
   const Brief = {
@@ -86,7 +87,7 @@
     },
 
     /** Tasks with no date can never become "today's focus": a gentle reminder to give them one. */
-    undated() { return Matrix.open().filter(t => !t.due).length; },
+    undated() { return Matrix.maybes().length; },
 
     /** Free gaps in today's schedule (approximate: each event is assumed to last an hour). */
     slots(date, count = 3) {

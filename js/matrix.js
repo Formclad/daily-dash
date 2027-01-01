@@ -21,7 +21,10 @@
       { n: 4, name: 'Later or drop', sub: 'neither' }
     ],
     all: items,
-    open: () => items().filter(t => !t.done),
+    open: () => items().filter(t => !t.done && !t.parked),
+    /** Tasks with no date that you have not parked: still a "maybe". */
+    maybes: () => items().filter(t => !t.done && !t.parked && !t.due),
+    parked: () => items().filter(t => !t.done && t.parked),
     add({ t, due, imp, cat, src, sk, evd }) { const l = items(); const o = { id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t, due: due || '', imp: !!imp, cat: cat || '', done: false }; if (src) { o.src = src; o.sk = sk; } if (evd) o.evd = evd; l.push(o); save(l); return o.id; },
     patch(id, obj) { const l = items(); const x = l.find(i => i.id === id); if (x) { Object.assign(x, obj); save(l); } },
     setDone(id, v) {

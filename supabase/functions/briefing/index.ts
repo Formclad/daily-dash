@@ -42,6 +42,16 @@ function cleanFeed(b: any, now: number) {
     })).filter((a: any) => DATE.test(a.date));
     return { at: now, athlete: String(b.athlete ?? "").slice(0, 60), activities };
   }
+  if (b.feed === "money") {
+    // Live figures read from Xero. A value that is missing stays null so the dashboard never shows "0" for "unknown".
+    const n = (v: unknown, max = 1e10) => (v === null || v === undefined || v === "" || !isFinite(Number(v))) ? null : Math.max(-max, Math.min(max, Number(v)));
+    const grp = (o: any) => ({ total: n(o?.total), overdue: n(o?.overdue), overdueCount: n(o?.overdueCount, 1e6), dueSoon: n(o?.dueSoon), dueSoonCount: n(o?.dueSoonCount, 1e6) });
+    return {
+      at: now, asOf: String(b.asOf ?? "").slice(0, 10), org: String(b.org ?? "").slice(0, 60),
+      cash: n(b.cash), receivables: grp(b.receivables), payables: grp(b.payables), profitMtd: n(b.profitMtd),
+      notes: (Array.isArray(b.notes) ? b.notes : []).slice(0, 5).map((x: unknown) => String(x).slice(0, 160)),
+    };
+  }
   return null;
 }
 

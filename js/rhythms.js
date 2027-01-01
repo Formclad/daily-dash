@@ -10,7 +10,7 @@
   const save = l => Store.set(KEY, { items: l });
 
   const Rhythms = {
-    AREAS: ['Home', 'Cleaning', 'Laundry', 'Kids', 'Pets', 'Car', 'Garden', 'Admin & bills', 'Health'],
+    AREAS: ['Home', 'Cleaning', 'Laundry', 'Kids', 'Pets', 'Car', 'Garden', 'Admin & bills', 'Health', 'Wildcards'],
     EVERY: [['daily', 'Every day'], ['weekdays', 'Weekdays (Mon to Fri)'], ['weekly', 'Every week'], ['fortnightly', 'Every fortnight'], ['monthly', 'Every month'], ['yearly', 'Every year']],
     SUGGESTIONS: ['Bins out', 'Change bed sheets', 'Clean bathrooms', 'Vacuum floors', 'Wash towels', 'Wipe kitchen surfaces', 'Pet flea and worm treatment',
       'Check car tyres and oil', 'Car registration', 'Test smoke alarms', 'Service air conditioner', 'Water the garden', 'Clear out the fridge',
@@ -23,6 +23,7 @@
       if (rot) r.rot = rot;
       l.push(r);
       save(l);
+      return r.id;
     },
     /** The text to show on a date. Rotating jobs (like the weekly cleaning zone) change each week. */
     label(r, date) {
