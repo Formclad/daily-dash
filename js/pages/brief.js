@@ -9,6 +9,33 @@
   const dow = d => U.parse(d).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' });
   const ev = (e, cls = '') => `<div class="tlr ${cls}" ${Calendar.colorFor(e.source) ? `style="--c:${Calendar.colorFor(e.source)}"` : ''}><span class="tt">${U.esc(e.time || 'all day')}</span><span class="tx">${U.esc(e.text)}</span><em class="src">${U.esc(e.source || '')}</em></div>`;
   const row = (k, v) => `<div class="mini"><span>${k}</span><b>${v}</b></div>`;
+  const ago = at => { if (!at) return ''; const m = Math.round((Date.now() - at) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const aud = v => (v === null || v === undefined) ? null : new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD', maximumFractionDigits: 0 }).format(v);
+  const val = (v, extra = '') => { const t = aud(v); return t === null ? '<b class="na">not available</b>' : `<b ${extra}>${t}</b>`; };
+
+  /** Where each kind of information came from, and how fresh it is. Old data is flagged, never hidden. */
+  function freshness() {
+    const last = Briefings.all()[0];
+    const items = [['Calendar', (Store.peek('feed:calendar') || {}).at], ['Strava', (Store.peek('feed:strava') || {}).at], ['Briefings', last && last.at]];
+    if (Store.peek('feed:money')) items.push(['Xero', Store.peek('feed:money').at]);
+    return `<p class="fresh">` + items.map(([n, at]) => at ? `${n}: <b class="${Date.now() - at > 12 * 36e5 ? 'stale' : ''}">updated ${ago(at)}${Date.now() - at > 12 * 36e5 ? ' (may be out of date)' : ''}</b>` : `${n}: <b class="stale">no data yet</b>`).join(' · ') + `</p>`;
+  }
+
+  /** Live money figures read from Xero (read-only). Anything unknown says so instead of showing 0. */
+  function moneyCard() {
+    const m = Store.peek('feed:money');
+    if (!m) return '';
+    const r = m.receivables || {}, p = m.payables || {};
+    return `<section class="card o5"><header class="card-h"><span class="stamp">$</span><h2>Money</h2></header>` +
+      `<div class="mrow"><span>Cash in the bank</span>${val(m.cash)}</div>` +
+      `<div class="mrow"><span>Customers owe you</span>${val(r.total)}</div>` +
+      (r.overdue ? `<div class="mrow"><span>…of which overdue${r.overdueCount ? ' (' + r.overdueCount + ')' : ''}</span>${val(r.overdue, 'class="bad"')}</div>` : '') +
+      `<div class="mrow"><span>Bills due soon${p.dueSoonCount ? ' (' + p.dueSoonCount + ')' : ''}</span>${val(p.dueSoon !== null && p.dueSoon !== undefined ? p.dueSoon : p.total)}</div>` +
+      (p.overdue ? `<div class="mrow"><span>…of which overdue</span>${val(p.overdue, 'class="bad"')}</div>` : '') +
+      `<div class="mrow"><span>Profit this month</span>${val(m.profitMtd)}</div>` +
+      ((m.notes || []).length ? `<p class="hint">${m.notes.map(U.esc).join('<br>')}</p>` : '') +
+      `<p class="src-line">Source: Xero${m.org ? ' (' + U.esc(m.org) + ')' : ''}${m.asOf ? ' · as of ' + U.esc(m.asOf) : ''} · updated ${ago(m.at)}</p></section>`;
+  }
 
   /**
    * Choose today's top three. Runs on every view: it fills them in when empty, and keeps them up to date
@@ -55,7 +82,7 @@
       (open.length && slots.length ? `<div class="plan"><span>Suggested times</span>${open.map((p, i) => slots[i] ? `<div class="slot"><b>${U.esc(slots[i])}</b> ${U.esc(p.t)}</div>` : '').join('')}</div>` : '') +
       (more ? `<p class="hint"><a href="#/matrix">${more} more due today or overdue</a></p>` : '') +
       (later.length ? `<h3 class="aisle">When there’s room</h3>${later.map(t => `<div class="task"><button class="box-btn" data-m-done="${t.tid}" aria-label="Done"><span class="box"></span></button><div class="tk-main"><div class="tk-t">${U.esc(t.t)}</div><div class="tk-m">${U.esc(t.why)}</div></div></div>`).join('')}` : '') +
-      (undated ? `<p class="hint">${undated} task${undated === 1 ? ' has' : 's have'} no date, so I can’t pick ${undated === 1 ? 'it' : 'them'}. <a href="#/matrix">Add dates</a></p>` : '') +
+      (undated ? `<p class="hint">${undated} thing${undated === 1 ? ' is' : 's are'} still a maybe. <a href="#/matrix">Give ${undated === 1 ? 'it' : 'each'} a date, park or drop</a></p>` : '') +
       `<div class="btn-row"><button class="pill ghost sm" data-act="use-suggest">Re-pick my focus</button></div></section>`;
 
     // 3 TODAY IN ORDER
@@ -75,23 +102,25 @@
     const moved = Strava.connected ? Strava.inWeek(U.weekStart(date)) : [], runs = moved.filter(Strava.isRun);
     const conf = Brief.confirmations(date).map(c => `<div class="conf"><span>${U.esc(c.t)}</span><button class="pill sm" data-act="strava-count" data-id="${c.id}">Yes</button></div>`).join('');
     const fam = Family.todaySummary(date).map(x => `${U.esc(x.name)} ${x.done}/${x.total}`).join(' · ');
-    const goal = Goals.upcoming(1)[0], dinner = Meals.dinner(date);
+    const goal = Goals.upcoming(1)[0], dinner = Meals.dinner(date), wild = Goals.wildcards().filter(g => Goals.pct(g) !== null)[0];
     const glance = `<section class="card o5"><header class="card-h"><span class="stamp">▤</span><h2>At a glance</h2></header>` +
       row('Habits', `<a href="#/journal">${habDone} of ${hab.length} done</a>`) +
       row('Movement', Strava.connected ? `<a href="#/health">${moved.length} session${moved.length === 1 ? '' : 's'} this week${runs.length ? ' · ' + runs.reduce((n, a) => n + a.km, 0).toFixed(1) + ' km' : ''}</a>` : '<a href="#/health">Not connected</a>') + conf +
       row('Dinner', dinner ? U.esc(dinner) : '<a href="#/meals">Not planned yet</a>') +
       row('Shopping', `<a href="#/meals">${Meals.toBuy()} to get</a>`) +
       (fam ? row('Chores today', `<a href="#/family">${fam}</a>`) : '') +
+      (wild ? row('Wildcard', `<a href="#/goals">${U.esc(wild.t)} · ${wild.metric.cur} of ${wild.metric.tgt}</a>`) : '') +
       (goal ? row('Next milestone', `<a href="#/goals">${U.esc(goal.t)}${goal.due ? ' (' + U.esc(U.parse(goal.due).toLocaleDateString('en-AU', { day: 'numeric', month: 'short' })) + ')' : ''}</a>`) : '') + `</section>`;
 
     // 6 COACH
     const cm = Coach.message(date);
     const coach = `<section class="card coach o6"><header class="card-h"><span class="stamp">❀</span><h2>Your coach</h2><a class="more" href="#/coach">Check in ›</a></header>` +
-      `<p class="coach-n">${U.esc(cm.noticed)}</p><p class="coach-t"><span>Try this</span>${U.esc(cm.tryThis)}</p></section>`;
+      `<p class="coach-n">${U.esc(cm.noticed)}</p><p class="coach-t"><span>Try this</span>${U.esc(cm.tryThis)}</p>` +
+      (Goals.who() ? `<p class="hint">Today, be someone who is <b>${U.esc(Goals.who())}</b>.</p>` : '') + `</section>`;
 
     return `<header class="dayhead"><div class="dh-mid"><h1>${hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'}</h1><div class="dh-sub">${U.esc(U.fmtLong(date))}</div></div></header>` +
       `<p class="headline">${U.esc(Brief.headline(date))}</p>` +
-      `<div class="cols homecols"><div class="col">${hero}${focus}${glance}${coach}</div><div class="col">${tl}${heads}</div></div>`;
+      `<div class="cols homecols"><div class="col">${hero}${focus}${glance}${moneyCard()}${coach}</div><div class="col">${tl}${heads}</div></div>` + freshness();
   }
 
   const mine = () => window.App && App.route === 'home';

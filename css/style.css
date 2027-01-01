@@ -332,3 +332,13 @@ input[type=range] { width: 100%; accent-color: var(--blue); min-height: 44px; }
 .wk-t { margin-top: 8px; font-size: .82rem; color: var(--rose-d); } .wk-f { margin-top: 6px; font-size: .78rem; color: var(--soft); }
 .homecols { align-items: stretch; }
 @media (min-width: 900px) { .homecols { align-items: start; } }
+
+/* Wildcards, maybes, money, freshness */
+.tk-date.show { width: 150px !important; color: var(--ink) !important; border: 1px solid var(--line) !important; padding: 6px !important; background: var(--paper) !important; flex: none; }
+.wiz { border-color: var(--blue); }
+.err { color: var(--rose-d); }
+.fresh { text-align: center; font-size: .78rem; color: var(--soft); margin: 18px 0 0; line-height: 1.7; }
+.fresh b { font-weight: 500; } .fresh .stale { color: var(--rose-d); }
+.mrow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--line); font-size: .93rem; }
+.mrow span { color: var(--soft); } .mrow b { font-weight: 500; text-align: right; } .mrow b.bad { color: var(--rose-d); } .mrow b.na { color: var(--soft); font-weight: 400; }
+.src-line { font-size: .75rem; color: var(--soft); margin: 8px 0 0; }
