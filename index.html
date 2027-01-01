@@ -15,9 +15,12 @@
   <meta name="apple-mobile-web-app-title" content="Daily Dash">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bold.css">
   <script>
     /* Apply saved theme before first paint so there is no flash. */
     try { var t = localStorage.getItem('dd:theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    /* Look: bold (default) or calm */
+    try { if (localStorage.getItem('dd:style') !== 'calm') document.documentElement.classList.add('bold'); } catch (e) { document.documentElement.classList.add('bold'); }
   </script>
 </head>
 <body>

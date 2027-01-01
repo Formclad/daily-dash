@@ -12,6 +12,7 @@
     const saved = Sync.savedConfig();
     const p = Store.get('config:prompts', U.clone(D.prompts));
     const theme = (() => { try { return localStorage.getItem('dd:theme') || 'auto'; } catch (e) { return 'auto'; } })();
+    const look = (() => { try { return localStorage.getItem('dd:style') === 'calm' ? 'calm' : 'bold'; } catch (e) { return 'bold'; } })();
     const last = Store.meta('lastSync');
     const sync = Sync.signedIn()
       ? `<p class="set-line"><b>${U.esc(Sync.email())}</b><br><span class="hint">${STATUS[Sync.status] || ''}${last ? ' · last ' + new Date(last).toLocaleTimeString('en-AU', { hour: 'numeric', minute: '2-digit' }) : ''}${Sync.error ? '<br>' + U.esc(Sync.error) : ''}</span></p>
@@ -40,7 +41,8 @@
         <label>Question under the top three<textarea class="line" rows="1" name="ferriss">${U.esc(p.ferriss)}</textarea></label>
         <div class="btn-row"><button class="pill" type="submit">Save prompts</button><button class="pill ghost" type="button" data-set="prompts-reset">Reset</button></div></form></section>
       <section class="card"><header class="card-h"><span class="stamp">◐</span><h2>Appearance</h2></header>
-        <div class="seg" role="radiogroup">${['auto', 'light', 'dark'].map(t => `<button class="${theme === t ? 'on' : ''}" data-set="theme" data-v="${t}" role="radio" aria-checked="${theme === t}">${t}</button>`).join('')}</div></section>
+        <div class="seg" role="radiogroup">${['auto', 'light', 'dark'].map(t => `<button class="${theme === t ? 'on' : ''}" data-set="theme" data-v="${t}" role="radio" aria-checked="${theme === t}">${t}</button>`).join('')}</div>
+        <p class="hint">Look</p><div class="seg" role="radiogroup">${['bold', 'calm'].map(t => `<button class="${look === t ? 'on' : ''}" data-set="look" data-v="${t}" role="radio" aria-checked="${look === t}">${t}</button>`).join('')}</div></section>
       <section class="card"><header class="card-h"><span class="stamp">⤓</span><h2>Backup</h2></header>
         <p class="hint">Last backup: ${Store.meta('lastExport') ? new Date(Store.meta('lastExport')).toLocaleDateString('en-AU') : 'never'}. A copy of everything, as one file.</p>
         <div class="btn-row"><button class="pill" data-set="export">Export backup</button><label class="pill ghost file">Import backup<input type="file" accept="application/json,.json" data-set="import" hidden></label></div>
@@ -89,6 +91,7 @@
       else if (a === 'feed-refresh') Calendar.refresh(true);
       else if (a === 'sign-out') { Sync.signOut(); rerender(); }
       else if (a === 'prompts-reset') { Store.set('config:prompts', U.clone(D.prompts)); rerender(); }
+      else if (a === 'look') { try { localStorage.setItem('dd:style', b.dataset.v); } catch (x) {} location.reload(); }
       else if (a === 'theme') {
         try { b.dataset.v === 'auto' ? localStorage.removeItem('dd:theme') : localStorage.setItem('dd:theme', b.dataset.v); } catch (x) {}
         if (b.dataset.v === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = b.dataset.v;

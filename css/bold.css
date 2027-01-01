@@ -1,0 +1,131 @@
+/*
+ * BOLD THEME: big type, bright colour, thick outlines and hard shadows.
+ * Everything here is scoped to html.bold, so removing the class (Settings > Look > Calm) restores the planner look.
+ */
+@font-face { font-family: 'Outfit'; src: url('../fonts/outfit-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+html.bold {
+  --ink: #141a45; --edge: #141a45; --paper: #fff3df; --card: #ffffff; --soft: #575b8c; --line: #dcd6f0; --dot: transparent;
+  --coral: #ff5a5f; --sun: #ffc21a; --sky: #2e7bff; --mint: #12c8a4; --grape: #8f4dff; --pink: #ff6eb4;
+  --blue: #2e5bff; --blue-bg: #e4ecff; --sage: #9cf0dc; --sage-d: #0aa184; --rose: #ffd0d8; --rose-d: #e0334f; --warm: #8a8db8;
+  --accent: var(--sky);
+  --hand: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sans: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --r: 22px;
+}
+@media (prefers-color-scheme: dark) {
+  html.bold:not([data-theme="light"]) { --ink: #f4f5ff; --edge: #8f98ff; --paper: #0d1033; --card: #171b4a; --soft: #b3b8ff; --line: #31377c; --blue: #7ea0ff; --blue-bg: #232a6b; --sage-d: #3ddcbc; --rose-d: #ff7b8f; --rose: #5b2a45; --sage: #164f5a; }
+}
+html.bold[data-theme="dark"] { --ink: #f4f5ff; --edge: #8f98ff; --paper: #0d1033; --card: #171b4a; --soft: #b3b8ff; --line: #31377c; --blue: #7ea0ff; --blue-bg: #232a6b; --sage-d: #3ddcbc; --rose-d: #ff7b8f; --rose: #5b2a45; --sage: #164f5a; }
+
+html.bold body {
+  font-weight: 500; letter-spacing: -0.005em; background-color: var(--paper);
+  background-image: radial-gradient(circle at 100% 0, rgba(255,110,180,.28) 0, transparent 34%), radial-gradient(circle at 0 38%, rgba(46,123,255,.20) 0, transparent 30%), radial-gradient(circle at 100% 88%, rgba(255,194,26,.30) 0, transparent 32%);
+  background-attachment: fixed; background-size: auto;
+}
+html.bold h1, html.bold h2, html.bold h3 { font-family: var(--hand); letter-spacing: -0.03em; }
+
+/* Headlines: huge, with a highlighter stripe */
+html.bold .dayhead { margin: 6px 0 18px; }
+html.bold .dh-mid h1 { font-size: clamp(2.3rem, 9vw, 3.4rem); font-weight: 900; line-height: .98; display: inline; background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 92%, transparent 92%); padding: 0 .1em; }
+html.bold .dh-mid { text-align: center; }
+html.bold .dh-sub { margin-top: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; color: var(--soft); }
+html.bold .headline { font-family: var(--hand); font-size: 1.2rem; font-weight: 800; color: var(--grape); margin: 0 0 18px; }
+html.bold .arrow { border: 3px solid var(--edge); box-shadow: 3px 3px 0 var(--edge); background: var(--sun); color: #141a45; font-weight: 900; width: 52px; height: 52px; }
+html.bold .stamp-today { background: var(--coral); color: #fff; border: 3px solid var(--edge); font-family: var(--hand); font-weight: 800; padding: 1px 12px; transform: rotate(-3deg); }
+
+/* Cards: thick outline, hard colour shadow, a different accent each */
+html.bold .card { border: 3px solid var(--edge); border-radius: var(--r); box-shadow: 6px 6px 0 var(--accent); background: var(--card); margin-bottom: 22px; padding: 16px 18px 18px; }
+html.bold .card:nth-child(5n+1) { --accent: var(--coral); }
+html.bold .card:nth-child(5n+2) { --accent: var(--sky); }
+html.bold .card:nth-child(5n+3) { --accent: var(--mint); }
+html.bold .card:nth-child(5n+4) { --accent: var(--grape); }
+html.bold .card:nth-child(5n+5) { --accent: var(--sun); }
+html.bold .card-h { border-bottom: 3px solid var(--edge); padding-bottom: 10px; margin-bottom: 12px; gap: 12px; }
+html.bold .card-h h2 { font-size: 1.45rem; font-weight: 800; }
+html.bold .stamp { width: 46px; height: 46px; border: 3px solid var(--edge); background: var(--accent); color: #fff; font-size: 1.45rem; border-radius: 16px; transform: rotate(-7deg); box-shadow: 2px 2px 0 var(--edge); }
+html.bold .no, html.bold .more { font-weight: 800; color: var(--blue); }
+html.bold .hint { color: var(--soft); font-weight: 500; }
+html.bold a { color: var(--blue); font-weight: 700; }
+
+/* Next up: a big colour block */
+html.bold .hero { background: linear-gradient(135deg, var(--grape), var(--pink)); color: #fff; border-color: var(--edge); box-shadow: 6px 6px 0 var(--sun); padding: 22px 22px 24px; }
+html.bold .hero .h-k { color: #ffe9a8; font-family: var(--hand); font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: .08em; }
+html.bold .hero .h-big { font-family: var(--hand); font-weight: 900; font-size: clamp(2.6rem, 13vw, 4.2rem); line-height: .95; letter-spacing: -0.04em; margin: 4px 0; }
+html.bold .hero .h-t { font-family: var(--hand); font-weight: 800; font-size: 1.6rem; line-height: 1.15; }
+html.bold .hero .h-s { color: #fff; opacity: .9; font-weight: 600; }
+html.bold .hero.calm { background: linear-gradient(135deg, var(--mint), var(--sky)); }
+
+/* Progress rings */
+html.bold .rings { display: flex; justify-content: space-around; gap: 6px; padding: 14px 8px 12px; }
+html.bold .ring { flex: 1; text-align: center; }
+html.bold .ring svg { width: 100%; max-width: 112px; display: block; margin: 0 auto; }
+html.bold .rg-bg { fill: none; stroke: var(--line); stroke-width: 13; }
+html.bold .rg-fg { fill: none; stroke-width: 13; stroke-linecap: round; transition: stroke-dashoffset .6s; }
+html.bold .rg-n { font-family: var(--hand); font-weight: 900; font-size: 24px; fill: var(--ink); }
+html.bold .ring span { display: block; font-weight: 800; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; margin-top: 4px; }
+
+/* Big date tile on Home */
+html.bold .bigdate { display: inline-flex; align-items: center; gap: 12px; background: var(--coral); color: #fff; border: 3px solid var(--edge); border-radius: 20px; box-shadow: 4px 4px 0 var(--edge); padding: 6px 16px 6px 14px; margin-bottom: 10px; transform: rotate(-2deg); }
+html.bold .bigdate b { font-family: var(--hand); font-size: 3.2rem; font-weight: 900; line-height: 1; }
+html.bold .bigdate span { font-weight: 800; text-align: left; line-height: 1.1; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+
+/* Controls */
+html.bold .pill { background: var(--blue); color: #fff; border: 3px solid var(--edge); border-radius: 16px; box-shadow: 3px 3px 0 var(--edge); font-weight: 800; padding: 0 20px; transition: transform .08s, box-shadow .08s; }
+html.bold .pill:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
+html.bold .pill.ghost { background: var(--card); color: var(--ink); }
+html.bold .box { width: 30px; height: 30px; border: 3px solid var(--edge); border-radius: 10px; background: var(--card); }
+html.bold .on > .box, html.bold .box-btn.on .box { background: var(--mint); border-color: var(--edge); color: #141a45; }
+html.bold .tick { font-weight: 600; } html.bold .tick.on .tl { font-weight: 800; }
+html.bold .line { border-bottom: 3px solid var(--line); font-weight: 500; }
+html.bold .line:focus { border-bottom-color: var(--blue); background: var(--blue-bg); }
+html.bold .pri .line { font-size: 1.15rem; font-weight: 700; }
+html.bold .tin, html.bold .add input, html.bold .add select, html.bold .addtask input, html.bold .addtask select, html.bold .stack input { border: 3px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font-weight: 600; }
+html.bold .chip { border: 3px solid var(--edge); font-weight: 700; background: var(--card); }
+html.bold button.chip.on { background: var(--sun); color: #141a45; border-color: var(--edge); }
+html.bold .seg { border: 3px solid var(--edge); border-radius: 16px; } html.bold .seg .on { background: var(--ink); color: var(--card); }
+html.bold .prog { height: 18px; border: 3px solid var(--edge); border-radius: 99px; background: var(--card); } html.bold .prog i { background: linear-gradient(90deg, var(--mint), var(--sky)); }
+
+/* Habits and ratings */
+html.bold .habit, html.bold .task, html.bold .mh-wrap, html.bold .hu, html.bold .mini, html.bold .mrow { border-bottom-width: 2px; border-bottom-color: var(--line); }
+html.bold .hb-name, html.bold .mh-n { font-family: var(--hand); font-weight: 800; font-size: 1.15rem; }
+html.bold .hbtn { border: 3px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font-weight: 900; }
+html.bold .hbtn.on { background: var(--mint); color: #141a45; }
+html.bold .hbtn.mini.on { background: var(--sun); }
+html.bold .dot { width: 46px; height: 46px; border: 3px solid var(--edge); font-weight: 900; color: var(--ink); background: var(--card); }
+html.bold .dots .dot:nth-child(1) { --c: var(--coral); } html.bold .dots .dot:nth-child(2) { --c: #ff9a3c; } html.bold .dots .dot:nth-child(3) { --c: var(--sun); }
+html.bold .dots .dot:nth-child(4) { --c: #7ad96a; } html.bold .dots .dot:nth-child(5) { --c: var(--mint); }
+html.bold .dot.on { background: var(--c); color: #141a45; transform: scale(1.08); }
+html.bold .cd.on { background: var(--sun); border-color: var(--edge); color: #141a45; } html.bold .cd { border: 3px solid var(--edge); }
+
+/* Timeline, plan boxes, suggestions */
+html.bold .tlr { border-left-width: 6px; border-radius: 0 12px 12px 0; }
+html.bold .tlr .tt { font-weight: 800; color: var(--blue); }
+html.bold .tlr.next { background: var(--sun); color: #141a45; box-shadow: 3px 3px 0 var(--edge); border: 2px solid var(--edge); border-left-width: 6px; }
+html.bold .tlr.next .tt { color: #141a45; }
+html.bold .plan, html.bold .suggest, html.bold .coach-t, html.bold .ferriss { border: 3px solid var(--edge); border-style: solid; background: var(--blue-bg); border-radius: 16px; }
+html.bold .plan > span, html.bold .sg-h, html.bold .coach-t span, html.bold .ferriss span { color: var(--blue); font-weight: 800; }
+html.bold .coach-n { font-weight: 800; font-size: 1.25rem; line-height: 1.25; }
+html.bold .calm-line { font-size: 1.5rem; font-weight: 800; color: var(--sage-d); }
+html.bold .aisle { font-weight: 800; color: var(--grape); text-transform: uppercase; letter-spacing: .07em; font-size: .85rem; }
+html.bold .fresh { font-weight: 600; } html.bold .fresh .stale { font-weight: 800; }
+html.bold .wk { border: 3px solid var(--edge); box-shadow: 5px 5px 0 var(--accent, var(--sky)); } html.bold .wk.is-today { background: var(--sun); color: #141a45; } html.bold .wk-h { font-weight: 800; }
+html.bold .stat b { font-size: 1.8rem; font-weight: 900; } html.bold .bar i { background: linear-gradient(0deg, var(--mint), var(--sky)); border: 2px solid var(--edge); border-radius: 6px 6px 0 0; }
+html.bold .wbars i { background: var(--coral); border-radius: 4px 4px 0 0; }
+html.bold .brief summary .bt { font-family: var(--hand); font-weight: 800; font-size: 1.15rem; }
+
+/* Navigation: a floating bold bar on phones, a colourful rail on desktop */
+html.bold .nav { background: var(--card); border: 3px solid var(--edge); border-radius: 24px; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); padding: 6px; box-shadow: 5px 5px 0 var(--edge); gap: 4px; }
+html.bold .nav a { border-radius: 16px; font-weight: 800; font-size: .72rem; color: var(--soft); min-height: 56px; }
+html.bold .nav a .ni { font-size: 1.55rem; line-height: 1.1; }
+html.bold .nav a.on { background: var(--sun); color: #141a45; }
+html.bold .sync-dot { border: 2px solid var(--edge); }
+html.bold .subnav a { border: 3px solid var(--edge); font-weight: 800; background: var(--card); color: var(--ink); box-shadow: 3px 3px 0 var(--edge); }
+html.bold .subnav a.on { background: var(--coral); color: #fff; }
+@media (min-width: 900px) {
+  html.bold .nav { border-radius: 0; border-width: 0 3px 0 0; left: 0; right: auto; top: 0; bottom: 0; box-shadow: none; padding: 20px 8px; background: var(--card); }
+  html.bold .nav a { min-height: 64px; }
+}
+html.bold .banner { background: var(--sun); color: #141a45; font-weight: 700; border-bottom: 3px solid var(--edge); }
+html.bold .home-date { display: none; }
+html.bold .nav a.sync-dot { min-height: 0; height: 18px; width: 18px; flex: none; align-self: center; border-radius: 50%; margin: 0 4px; }

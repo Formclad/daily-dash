@@ -342,3 +342,5 @@ input[type=range] { width: 100%; accent-color: var(--blue); min-height: 44px; }
 .mrow { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dotted var(--line); font-size: .93rem; }
 .mrow span { color: var(--soft); } .mrow b { font-weight: 500; text-align: right; } .mrow b.bad { color: var(--rose-d); } .mrow b.na { color: var(--soft); font-weight: 400; }
 .src-line { font-size: .75rem; color: var(--soft); margin: 8px 0 0; }
+
+html:not(.bold) .bigdate, html:not(.bold) .rings { display: none; }

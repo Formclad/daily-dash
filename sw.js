@@ -3,9 +3,9 @@
  * Bump VERSION whenever you change any app file so phones pick up the update.
  * Supabase requests are cross-origin and are NOT touched here.
  */
-const VERSION = 'dd-v18';
+const VERSION = 'dd-v19';
 const FILES = [
-  './', 'index.html', 'manifest.webmanifest', 'css/style.css',
+  './', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/bold.css', 'fonts/outfit-latin-wght-normal.woff2',
   'js/config.js', 'js/defaults.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/calendar.js', 'js/habits.js', 'js/strava.js', 'js/briefings.js', 'js/rhythms.js', 'js/coach.js', 'js/brief.js', 'js/matrix.js', 'js/schedule.js', 'js/day.js',
   'js/pages/today.js', 'js/pages/week.js', 'js/pages/brief.js', 'js/pages/household.js', 'js/pages/coach.js', 'js/pages/matrix.js', 'js/pages/goals.js', 'js/pages/meals.js', 'js/pages/health.js', 'js/pages/family.js', 'js/pages/briefings.js', 'js/pages/settings.js', 'js/app.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
